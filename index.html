@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GlowNook</title>
+  <link rel="shortcut icon" href="./icon.png" type="image/x-icon">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./index.css">
+</head>
+
+<body class="bg-[var(--background-color)] text-[var(--primary-color)] leading-relaxed">
+
+  <!-- Background Music & Sound Effects -->
+  <audio id="ambient-music" loop>
+    <source src="https://cdn.pixabay.com/audio/2022/10/01/audio_784b40f9f6.mp3" type="audio/mpeg">
+  </audio>
+
+  <div id="sounds"></div>
+
+  <!-- Main Container -->
+  <div class="container mx-auto px-4 py-8 max-w-7xl">
+    <!-- Header Section -->
+    <header class="text-center py-12">
+      <div class="header-logo mb-6 flex justify-center">
+        <img src="./logo.png" alt="GlowNook Logo" class="rounded-full shadow-lg">
+      </div>
+      <h1 class="text-5xl font-bold mb-4 text-[var(--secondary-color)]">GLOWNOOK</h1>
+      <p class="text-xl text-[#8d6e6e] italic animated-text"></p>
+    </header>
+
+    <!-- About Section -->
+    <section class="my-16">
+      <h2 class="section-title">Our Story</h2>
+      <div class="bg-white p-8 rounded-3xl shadow-lg max-w-3xl mx-auto">
+        <p class="text-lg mb-4 text-[var(--primary-color)]">
+          I started GlowNook during my NYSC year. Crocheting was just a hobby at first, but I soon wanted to make it more exciting. That&apos;s when I began combining crochet with light and sound to bring a modern feel to a traditional craft.
+        </p>
+        <p class="text-lg text-[var(--primary-color)]">
+          GlowNook is about keeping the beauty of handmade art alive while adding technology that makes it interactive. The idea is to create pieces that don&apos;t just sit in a space but respond, glow, and connect with people in a special way.
+        </p>
+      </div>
+    </section>
+
+    <!-- Gallery / Showcase Section -->
+    <section class="my-16">
+      <h2 class="section-title">Our Creations</h2>
+
+      <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-10">
+        <!-- Product Card 1 -->
+        <div class="product-card" data-sounds='{"hover": "click", "click": "pull"}'>
+          <div class="glow-effect"></div>
+          <div class="yarn-container">
+            <img src="https://pub-4ceec5099d794f179c7198de4f7030b3.r2.dev/nook-1.PNG" alt="Crochet Toy" class="w-full h-auto rounded-2xl mb-4 in-hover:scale-105 transition-transform duration-500 ease-in-out">
+            <canvas id="yarn-canvas-1" class="yarn-animation absolute inset-0"></canvas>
+          </div>
+          <div class="text-center">
+            <h3 class="text-2xl font-bold text-[var(--secondary-color)] mb-2">Charming Dino</h3>
+            <p class="text-lg text-[var(--primary-color)]">&#x20A6;45.00</p>
+            <button>Add to Cart</button>
+          </div>
+        </div>
+
+        <!-- Product Card 2 -->
+        <div class="product-card" data-sounds='{"hover": "click", "click": "pull"}'>
+          <div class="glow-effect"></div>
+          <div class="yarn-container">
+            <img src="https://pub-4ceec5099d794f179c7198de4f7030b3.r2.dev/nook-2.PNG" alt="Crochet Bag" class="w-full h-auto rounded-2xl mb-4 in-hover:scale-105 transition-transform duration-500 ease-in-out">
+            <canvas id="yarn-canvas-2" class="yarn-animation absolute inset-0"></canvas>
+          </div>
+          <div class="text-center">
+            <h3 class="text-2xl font-bold text-[var(--secondary-color)] mb-2">Cozy Tote</h3>
+            <p class="text-lg text-[var(--primary-color)]">&#x20A6;75.00</p>
+            <button>Add to Cart</button>
+          </div>
+        </div>
+
+        <!-- Product Card 3 -->
+        <div class="product-card" data-sounds='{"hover": "click", "click": "pull"}'>
+          <div class="glow-effect"></div>
+          <div class="yarn-container">
+            <img src="https://pub-4ceec5099d794f179c7198de4f7030b3.r2.dev/nook-3.PNG" alt="Crochet Wall Art" class="w-full h-auto rounded-2xl mb-4 in-hover:scale-105 transition-transform duration-500 ease-in-out">
+            <canvas id="yarn-canvas-3" class="yarn-animation absolute inset-0"></canvas>
+          </div>
+          <div class="text-center">
+            <h3 class="text-2xl font-bold text-[var(--secondary-color)] mb-2">Sunburst Decor</h3>
+            <p class="text-lg text-[var(--primary-color)]">&#x20A6;90.00</p>
+            <button>Add to Cart</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3D/AR Showcase Section -->
+    <section class="my-16">
+      <h2 class="section-title">Experience in 3D</h2>
+      <div class="model-viewer-container bg-white rounded-3xl shadow-xl p-4 flex items-center justify-center">
+        <canvas id="three-canvas" class="w-full h-full"></canvas>
+      </div>
+      <p class="mt-4 text-[#8d6e6e] text-center">Interact with our creation: spin, zoom, and visualize!</p>
+    </section>
+
+    <!-- Social Handles & Footer -->
+    <footer class="my-16 text-center text-[#8d6e6e] text-lg">
+      <h3 class="text-2xl font-semibold mb-4 text-[var(--secondary-color)]">Follow Our Journey</h3>
+      <p class="mb-2">TikTok: <a href="https://www.tiktok.com/@glow__nook" target="_blank" class="text-[var(--accent-color)] hover:underline">@glow__nook</a></p>
+      <p>&copy; 2024 GlowNook. All rights reserved.</p>
+    </footer>
+  </div>
+</body>
+<style type="text/tailwindcss">
+  .section-title {
+    @apply flex flex-col text-4xl font-semibold text-center mb-6 text-[var(--secondary-color)]
+  }
+  .section-title::after {
+    content: '';
+    @apply absolute bottom-[-10px] left-1/2 transform -translate-x-1/2 w-16 h-1 bg-[var(--accent-color)] rounded-full
+  }
+  .product-card {
+    @apply bg-white rounded-3xl p-6 shadow-xl relative overflow-hidden cursor-pointer
+  }
+  button {
+    @apply px-6 py-2 bg-[var(--accent-color)] text-white rounded-full hover:bg-[#a37c7c] transition-colors duration-300;
+  }
+  </style>
+<script src="./index.js"></script>
+
+</html>

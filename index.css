@@ -1,0 +1,135 @@
+:root {
+  --primary-color: #4a3939;
+  --secondary-color: #7d5a5a;
+  --accent-color: #d3a5a5;
+  /* --accent-color: #ff6f61; */
+  --background-color: #fefaf6;
+}
+
+body {
+  font-family: 'Inter', sans-serif;
+  overflow-x: hidden;
+  background-color: #f7f3f0;
+  cursor: url('./cursor.svg'), auto;
+}
+
+img {
+  max-height: 10rem;
+  object-fit: contain
+}
+
+.yarn-container {
+  position: relative;
+}
+
+.yarn-animation {
+  opacity: 0;
+  transition: opacity 0.5s ease-in-out;
+}
+
+.yarn-container:hover .yarn-animation {
+  opacity: 1;
+}
+
+.glow-effect {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at center, rgba(255, 255, 255, 0.5) 0%, rgba(255, 255, 255, 0) 70%);
+  opacity: 0;
+  transition: opacity 0.3s ease-in-out;
+  pointer-events: none;
+  border-radius: 12px;
+}
+
+.product-card:hover .glow-effect {
+  opacity: 1;
+}
+
+.animated-text::before {
+  content: " ";
+  animation: typing 6s steps(40) infinite;
+  white-space: pre;
+  opacity: 1;
+  display: block;
+}
+
+@keyframes typing {
+  0% {
+    content: "Art should do more than hang on walls.";
+    opacity: 0;
+  }
+
+  10% {
+    content: "Art should do more than hang on walls.";
+    opacity: 1;
+  }
+
+  20% {
+    content: "Art should do more than hang on walls. It should come alive.";
+    opacity: 1;
+  }
+
+  30% {
+    content: "Art should do more than hang on walls. It should come alive. 💡";
+    opacity: 1;
+  }
+
+  40% {
+    content: "Art should do more than hang on walls. It should come alive. 💡 🌿";
+    opacity: 1;
+  }
+
+  50% {
+    content: "Art should do more than hang on walls. It should come alive. 💡 🌿";
+    opacity: 0;
+  }
+
+  100% {
+    content: "-";
+    opacity: 0;
+  }
+}
+
+.intro-text-wrapper {
+  animation: fadeIn 2s ease-in-out;
+}
+
+.header-logo {
+  animation: slideInDown 1s ease-in-out;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideInDown {
+  from {
+    opacity: 0;
+    transform: translateY(-50px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* 3D Model container */
+.model-viewer-container {
+  width: 100%;
+  height: 400px;
+}
+
+#yarn-canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
